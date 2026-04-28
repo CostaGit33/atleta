@@ -2,194 +2,218 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro Atleta | Arena Jaguar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Apertou Gravou - Arena Online</title>
+
     <style>
-        :root {
-            --primary: #00e676;
-            --bg: #05070a;
-            --card: rgba(15, 20, 30, 0.9);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background: #0a0a0a; color: #fff; line-height: 1.6; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg);
-            background-image: radial-gradient(circle at top right, rgba(0, 230, 118, 0.1), transparent);
-            color: #fff;
-            font-family: 'Rajdhani', sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
+        header {
             padding: 20px;
+            background: #111;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #00ff84;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .container {
+        .logo { font-size: 18px; font-weight: 900; color: #00ff84; letter-spacing: 1px; }
+        .logo small { color: #555; font-weight: normal; font-size: 10px; margin-left: 5px; }
+
+        #status { font-size: 12px; font-weight: bold; padding: 5px 10px; border-radius: 20px; background: #1a1a1a; }
+        .online { color: #00ff84; }
+        .offline { color: #ff4444; }
+
+        main { max-width: 900px; margin: auto; padding: 20px; }
+
+        /* Card de Comando */
+        .hero-card { 
+            background: linear-gradient(145deg, #111, #080808);
+            border: 1px solid #222;
+            border-radius: 24px; 
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        #saveBtn {
             width: 100%;
             max-width: 400px;
-            background: var(--card);
-            padding: 30px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 230, 118, 0.2);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            backdrop-filter: blur(10px);
-        }
-
-        h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.5rem;
-            text-align: center;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-        }
-
-        h1 span { color: var(--primary); }
-
-        p.subtitle {
-            text-align: center;
-            color: #888;
-            font-size: 0.9rem;
-            margin-bottom: 30px;
-        }
-
-        .form-group { margin-bottom: 20px; }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--primary);
-        }
-
-        input {
-            width: 100%;
-            padding: 12px 15px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 10px;
-            color: #fff;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 1.1rem;
-            transition: 0.3s;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: rgba(0, 230, 118, 0.05);
-            box-shadow: 0 0 15px rgba(0, 230, 118, 0.2);
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 15px;
-            background: var(--primary);
-            color: #000;
+            padding: 35px 20px;
             border: none;
-            border-radius: 10px;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: bold;
-            font-size: 1rem;
+            border-radius: 20px;
+            font-size: 24px;
+            font-weight: 900;
+            background: #00ff84;
+            color: #000;
             cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 30px rgba(0, 255, 132, 0.3);
+            margin-bottom: 20px;
+        }
+
+        #saveBtn:active { transform: scale(0.95); }
+        #saveBtn:disabled { background: #333; color: #666; box-shadow: none; cursor: not-allowed; }
+
+        /* Lista de Vídeos */
+        .section-title { font-size: 14px; font-weight: 800; color: #555; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; padding-left: 5px; }
+        
+        .list { display: grid; gap: 12px; }
+
+        .item {
+            background: #111;
+            padding: 18px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #1a1a1a;
             transition: 0.3s;
-            margin-top: 10px;
         }
 
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0, 230, 118, 0.4);
+        .item:hover { border-color: #333; background: #141414; }
+
+        .item-info strong { display: block; font-size: 16px; color: #fff; }
+        .item-info span { font-size: 12px; color: #555; }
+
+        .btn-view {
+            background: #00ff84;
+            color: #000;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: 0.2s;
         }
 
-        .btn-submit:disabled {
-            background: #444;
-            cursor: not-allowed;
-        }
+        .btn-view:hover { background: #fff; }
 
-        #responseMsg {
-            margin-top: 20px;
-            text-align: center;
-            font-size: 0.9rem;
-            display: none;
-        }
+        footer { padding: 40px; text-align: center; color: #333; font-size: 11px; }
 
-        .success { color: var(--primary); }
-        .error { color: #ff5252; }
+        /* Loading Spinner simples */
+        .loading { color: #555; text-align: center; padding: 40px; font-style: italic; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>ARENA <span>JAGUAR</span></h1>
-    <p class="subtitle">Cadastre-se para receber seus replays e ser marcado no Instagram.</p>
+<header>
+    <div class="logo">APERTOU GRAVOU <small>CLOUD V1</small></div>
+    <div id="status">● VERIFICANDO...</div>
+</header>
 
-    <form id="cadastroForm">
-        <div class="form-group">
-            <label for="nome">Nome Completo</label>
-            <input type="text" id="nome" placeholder="Ex: Romulo Silva" required>
-        </div>
+<main>
+    <section class="hero-card">
+        <button id="saveBtn" onclick="gravar()">⚽ GRAVAR REPLAY</button>
+        <p style="color: #444; font-size: 12px;">O vídeo será processado e aparecerá na lista abaixo em instantes.</p>
+    </section>
 
-        <div class="form-group">
-            <label for="whatsapp">WhatsApp (com DDD)</label>
-            <input type="tel" id="whatsapp" placeholder="11999999999" required>
-        </div>
+    <div class="section-title">Últimos Replays (Nuvem)</div>
+    <div class="list" id="clips">
+        <div class="loading">Sincronizando com R2...</div>
+    </div>
+</main>
 
-        <div class="form-group">
-            <label for="instagram">@ do Instagram</label>
-            <input type="text" id="instagram" placeholder="@seuusuario" required>
-        </div>
-
-        <button type="submit" class="btn-submit" id="btnText">FINALIZAR CADASTRO</button>
-    </form>
-
-    <div id="responseMsg"></div>
-</div>
+<footer>
+    Domínio: videos.semdominio.online • Cloudflare R2 Storage
+</footer>
 
 <script>
-    const form = document.getElementById('cadastroForm');
-    const btn = document.getElementById('btnText');
-    const msg = document.getElementById('responseMsg');
+    // --- CONFIGURAÇÕES ---
+    // A lista de vídeos vem do R2 (Online)
+    const R2_URL = "https://pub-172de93c1f6b4da4bd4279b3ee4148c8.r2.dev";
+    
+    // O comando de gravar vai para o IP do seu PC local (ou URL do Túnel)
+    // Se estiver no mesmo Wi-Fi, use o IP do PC. Se for via túnel, use a URL do túnel.
+    const API_LOCAL = "http://192.168.1.XX:8080"; 
 
-    // URL do seu Webhook do n8n (Troque pela sua)
-    const N8N_WEBHOOK_URL = 'https://n8n.seudominio.com/webhook/cadastro-atleta';
-
-    form.onsubmit = async (e) => {
-        e.preventDefault();
-        
-        btn.disabled = true;
-        btn.innerText = "ENVIANDO...";
-
-        const payload = {
-            nome: document.getElementById('nome').value,
-            whatsapp: document.getElementById('whatsapp').value,
-            instagram: document.getElementById('instagram').value.replace('@', ''),
-            data_cadastro: new Date().toISOString()
-        };
-
+    // 1. Carregar vídeos do R2
+    async function clipsLoad() {
         try {
-            const response = await fetch(N8N_WEBHOOK_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+            // Buscamos o arquivo clips.json que o seu Python deve gerar e subir pro R2
+            const r = await fetch(`${R2_URL}/clips.json?t=${Date.now()}`);
+            if(!r.ok) throw new Error();
+            const list = await r.json();
+
+            let html = "";
+            if (list.length === 0) {
+                html = "<div class='loading'>Nenhum vídeo disponível no momento.</div>";
+            }
+
+            list.forEach(item => {
+                html += `
+                <div class="item">
+                    <div class="item-info">
+                        <strong>LANCE - ${item.time || 'Recente'}</strong>
+                        <span>Arena semdominio • MP4 HD</span>
+                    </div>
+                    <div class="actions">
+                        <a href="${item.url}" target="_blank" class="btn-view">ASSISTIR</a>
+                    </div>
+                </div>`;
             });
 
-            if (response.ok) {
-                msg.innerHTML = "<span class='success'>✅ Cadastro realizado! Agora é só brilhar em campo.</span>";
-                form.reset();
+            document.getElementById("clips").innerHTML = html;
+        } catch (e) {
+            document.getElementById("clips").innerHTML = "<div class='loading'>Aguardando primeiro upload para o R2...</div>";
+        }
+    }
+
+    // 2. Enviar comando de gravação para o PC local
+    async function gravar() {
+        const btn = document.getElementById("saveBtn");
+        btn.disabled = true;
+        btn.innerText = "⏳ PROCESSANDO...";
+        
+        try {
+            const r = await fetch(`${API_LOCAL}/api/trigger`, { method: "POST" });
+            const j = await r.json();
+
+            if (j.success) {
+                btn.innerText = "✅ ENVIADO PRO R2!";
+                btn.style.background = "#fff";
+                // Espera 5 segundos e atualiza a lista
+                setTimeout(clipsLoad, 5000);
+            } else {
+                alert("Erro ao processar vídeo no servidor local.");
+            }
+        } catch (e) {
+            alert("Não foi possível falar com o PC da Arena. Verifique se o script Python está rodando e se o IP está correto.");
+        }
+
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.innerText = "⚽ GRAVAR REPLAY";
+            btn.style.background = "#00ff84";
+        }, 5000);
+    }
+
+    // 3. Checar se o PC da Arena está Online (Via IP Local ou Túnel)
+    async function checkStatus() {
+        try {
+            const r = await fetch(`${API_LOCAL}/api/status`);
+            if(r.ok) {
+                document.getElementById("status").innerHTML = '<span class="online">● ARENA CONECTADA</span>';
             } else {
                 throw new Error();
             }
-        } catch (error) {
-            msg.innerHTML = "<span class='error'>❌ Erro ao enviar. Tente novamente.</span>";
-        } finally {
-            msg.style.display = "block";
-            btn.disabled = false;
-            btn.innerText = "FINALIZAR CADASTRO";
+        } catch (e) {
+            document.getElementById("status").innerHTML = '<span class="offline">● ARENA OFFLINE</span>';
         }
-    };
+    }
+
+    // Inicialização
+    clipsLoad();
+    checkStatus();
+
+    // Atualiza a lista a cada 30 segundos automaticamente
+    setInterval(clipsLoad, 30000);
+    setInterval(checkStatus, 10000);
 </script>
 
 </body>
